@@ -1,0 +1,60 @@
+/* sgen-parts.css - the few rules the standard's own wrappers need. How a part LOOKS is the design's. */
+[data-drawer][hidden], [data-gate][hidden], [data-popup][hidden] { display: none !important; }
+.sgs-lock { overflow: hidden; }
+
+/* the link that jumps over the menu: seen only when the keyboard reaches it */
+a.skip { position: absolute; left: 8px; top: 8px; z-index: 2000; padding: 12px 16px; background: Canvas; color: CanvasText; transform: translateY(-200%); }
+a.skip:focus { transform: none; }
+
+/* the header menu as a list: each link is laid out as it was when it stood in the nav by itself */
+.sgs-list { list-style: none; margin: 0; padding: 0; }
+.sgs-item { display: flex; position: relative; }
+/* an item that was a button keeps a button's centred words */
+.sgs-item > a:has(~ [data-mega]) { text-align: center; }
+/* the toggle lies over the arrow the link already draws, so nothing new is seen */
+.sgs-item > [data-mega-toggle] { position: absolute; top: 0; right: 0; width: 2.25rem; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.sgs-item > [data-mega] {
+  position: absolute; left: 0; top: calc(100% + var(--sgs-gap, 12px)); z-index: 100; width: max-content;
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.95);
+  transition: opacity .15s ease .12s, transform .15s ease .12s, visibility 0s linear .27s;
+}
+/* the pointer may cross the space between the item and its list */
+.sgs-item > [data-mega]::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--sgs-gap, 12px); }
+.sgs-item.is-open > [data-mega] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) { .sgs-item:hover > [data-mega] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; } }
+/* shut on purpose (Escape, a click elsewhere, the arrow again): at once, and the pointer resting on it does not hold it open */
+.sgs-item.is-shut > [data-mega] { opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.95); transition-delay: 0s, 0s, .15s; }
+@media (prefers-reduced-motion: reduce) { .sgs-item > [data-mega] { transition: none; transform: none; } }
+
+/* a card whose turn it is not, and a film that has not started */
+[data-turn][hidden],[data-film][hidden]{display:none!important}
+
+/* NY Tokes: keeps the look where a part moved. The kit's rules for its own parts are not used here, the design's script drives them */
+
+/* the skip link stays as the design draws it, the kit has another */
+a.skip { position: fixed; left: 12px; top: -60px; z-index: 300; padding: 10px 16px; background: var(--ember); color: #120700; transform: none; }
+a.skip:focus { top: 12px; }
+
+/* header menu: the list lays its items out as the nav did, and the toggle lies over the arrow the link draws */
+.sgs-row { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.nav__item > .nav__btn:has(+ [data-mega-toggle]) { text-align: center; }
+.nav__item > [data-mega-toggle] { position: absolute; top: 0; right: 0; width: 34px; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+.nav__item:has(> [data-mega-toggle]:hover) > .nav__btn { color: #fff; background: rgba(255, 236, 214, 0.06); }
+
+/* phone menu: one box, the header's strip on top and the menu scrolling under it */
+[data-drawer] > .drawer { z-index: 91; padding: 0; overflow: hidden; }
+.drawer__scroll { position: absolute; inset: 0; padding: calc(var(--hdr) + 12px) var(--pad) 40px; overflow-y: auto; }
+.drawer > .hdr { position: absolute; z-index: 1; }
+.drawer ul.d-links { margin: 0; list-style: none; }
+.drawer .d-links li { display: grid; }
+@media (min-width: 1181px) { [data-drawer] > .drawer { z-index: 85; } .drawer > .hdr { display: none; } }
+
+/* the order bar stands in the footer, which carries it over the page while the bar shows, and until it has slid away */
+.foot { transition: z-index 0s .6s allow-discrete; }
+.foot:has(.sbar.show) { z-index: 80; transition-delay: 0s; }
+
+/* after "No" the question goes and the words show (owner's choice, 22 Dec 2026) */
+.agegate.denied [data-gate-ask] { display: none; }
+
+/* "Rewards" and "Deals" in the phone menu are links, not buttons: their line is drawn as a shadow, not as a border */
+.drawer .d-solo { border-bottom: 0; padding-bottom: 19px; box-shadow: inset 0 -1px 0 var(--line); }
